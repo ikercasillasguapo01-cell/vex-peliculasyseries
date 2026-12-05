@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VEX - Plataforma de Películas</title>
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-[#0B0719] text-white min-h-screen flex flex-col items-center justify-center p-4 font-sans">
+
+  <!-- Pantalla de Inicio de Sesión -->
+  <div id="login-screen" class="w-full max-w-md">
+    <h1 class="text-3xl font-extrabold tracking-wide uppercase mb-2">TU UNIVERSO. TU EXPERIENCIA.</h1>
+    <p class="text-gray-300 mb-6 text-sm">Entra en una nueva experiencia cinematográfica.</p>
+
+    <div class="bg-[#130D26] border border-purple-900/50 rounded-2xl p-6 shadow-2xl">
+      <h2 class="text-2xl font-bold mb-1">Bienvenido a VEX</h2>
+      <p class="text-gray-400 text-sm mb-6">Ingresa con tu identidad VEX.</p>
+
+      <div class="mb-4">
+        <label class="block text-sm font-medium mb-2">Nombre de usuario</label>
+        <input id="username" type="text" placeholder="Ej. Viruru" class="w-full bg-[#1C1436] border border-purple-800/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500">
+      </div>
+
+      <div class="mb-6">
+        <label class="block text-sm font-medium mb-2">Contraseña</label>
+        <input id="password" type="password" placeholder="••••••••" class="w-full bg-[#1C1436] border border-purple-800/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500">
+      </div>
+
+      <button onclick="entrar()" class="w-full bg-gradient-to-r from-purple-600 to-fuchsia-500 hover:opacity-90 font-bold py-3.5 rounded-xl shadow-lg shadow-purple-600/30 transition">
+        ENTRAR EN VEX
+      </button>
+
+      <div class="text-center mt-5 space-y-3">
+        <button onclick="generarIdentidad()" class="text-purple-400 text-sm font-medium block w-full">✦ Generar una identidad VEX</button>
+        <p class="text-xs text-gray-500">Usa un nombre de usuario y contraseña. VEX no solicita tu correo.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catálogo de Películas (Se muestra al entrar) -->
+  <div id="catalog-screen" class="hidden w-full max-w-4xl">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-500">VEX CINE</h1>
+      <span id="user-badge" class="text-sm bg-[#1C1436] px-3 py-1 rounded-full border border-purple-700"></span>
+    </div>
+
+    <h2 class="text-lg font-semibold mb-4">Estrenos y Tendencias</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4" id="movies-grid"></div>
+  </div>
+
+  <script>
+    const peliculas = [
+      { titulo: "Dune: Parte Dos", año: "2024", img: "https://unsplash.com" },
+      { titulo: "Interestelar", año: "2014", img: "https://unsplash.com" },
+      { titulo: "Cyberpunk: Edgerunners", año: "2022", img: "https://unsplash.com" },
+      { titulo: "Blade Runner 2049", año: "2017", img: "https://unsplash.com" }
+    ];
+
+    function generarIdentidad() {
+      const randomNum = Math.floor(100 + Math.random() * 900);
+      document.getElementById('username').value = 'VexUser_' + randomNum;
+      document.getElementById('password').value = 'clave1234';
+    }
+
+    function entrar() {
+      const user = document.getElementById('username').value || 'Invitado';
+      document.getElementById('user-badge').innerText = '👤 ' + user;
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('catalog-screen').classList.remove('hidden');
+
+      const grid = document.getElementById('movies-grid');
+      grid.innerHTML = peliculas.map(p => `
+        <div class="bg-[#130D26] rounded-xl overflow-hidden border border-purple-900/40">
+          <img src="${p.img}" class="w-full h-48 object-cover">
+          <div class="p-3">
+            <h3 class="font-bold text-sm">${p.titulo}</h3>
+            <p class="text-xs text-gray-400">${p.año}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
