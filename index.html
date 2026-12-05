@@ -3,59 +3,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VEX - Plataforma de Películas</title>
-  <script src="https://tailwindcss.com"></script>
+  <title>VEX - Películas y Series</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: #0B0719; color: #ffffff; min-height: 100vh; padding: 20px; }
+    .center-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 90vh; }
+    .container { width: 100%; max-width: 400px; }
+    h1 { font-size: 26px; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+    .subtitle { color: #d1d5db; font-size: 14px; margin-bottom: 24px; }
+    .card { background-color: #130D26; border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 20px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #e5e7eb; }
+    input { width: 100%; background-color: #1C1436; border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 12px; padding: 12px 14px; color: #ffffff; font-size: 15px; outline: none; }
+    input:focus { border-color: #a855f7; }
+    .btn-primary { width: 100%; background: linear-gradient(90deg, #7e22ce 0%, #d946ef 100%); color: #ffffff; font-weight: 700; font-size: 15px; padding: 14px; border: none; border-radius: 12px; cursor: pointer; margin-top: 6px; }
+    .btn-secondary { width: 100%; background: none; border: none; color: #c084fc; font-size: 14px; font-weight: 600; margin-top: 16px; cursor: pointer; }
+    .hidden { display: none !important; }
+
+    /* Catálogo y Buscador */
+    .catalog { width: 100%; max-width: 900px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .logo { font-size: 24px; font-weight: 800; background: linear-gradient(90deg, #c084fc, #e879f9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .badge { background: #1C1436; border: 1px solid #7e22ce; padding: 6px 12px; border-radius: 20px; font-size: 12px; }
+    .search-bar { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+    .tab { background: #130D26; border: 1px solid rgba(139, 92, 246, 0.3); color: #d1d5db; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .tab.active { background: #7e22ce; color: #ffffff; border-color: #a855f7; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (min-width: 600px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+    .movie-card { background: #130D26; border-radius: 14px; overflow: hidden; border: 1px solid rgba(139, 92, 246, 0.25); cursor: pointer; transition: transform 0.2s; }
+    .movie-card:active { transform: scale(0.97); }
+    .movie-card img { width: 100%; height: 220px; object-fit: cover; background: #1C1436; }
+    .movie-info { padding: 10px; }
+    .movie-info h3 { font-size: 13px; font-weight: 700; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .movie-meta { display: flex; justify-content: space-between; font-size: 11px; color: #9ca3af; }
+    .rating { color: #facc15; font-weight: bold; }
+
+    /* Modal de Detalles */
+    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+    .modal-content { background: #130D26; border: 1px solid #7e22ce; border-radius: 20px; max-width: 450px; width: 100%; padding: 20px; max-height: 85vh; overflow-y: auto; }
+    .close-btn { background: #1C1436; color: #fff; border: none; padding: 8px 14px; border-radius: 10px; float: right; cursor: pointer; font-weight: bold; }
+  </style>
 </head>
-<body class="bg-[#0B0719] text-white min-h-screen flex flex-col items-center justify-center p-4 font-sans">
+<body>
 
-  <!-- Pantalla de Inicio de Sesión -->
-  <div id="login-screen" class="w-full max-w-md">
-    <h1 class="text-3xl font-extrabold tracking-wide uppercase mb-2">TU UNIVERSO. TU EXPERIENCIA.</h1>
-    <p class="text-gray-300 mb-6 text-sm">Entra en una nueva experiencia cinematográfica.</p>
-
-    <div class="bg-[#130D26] border border-purple-900/50 rounded-2xl p-6 shadow-2xl">
-      <h2 class="text-2xl font-bold mb-1">Bienvenido a VEX</h2>
-      <p class="text-gray-400 text-sm mb-6">Ingresa con tu identidad VEX.</p>
-
-      <div class="mb-4">
-        <label class="block text-sm font-medium mb-2">Nombre de usuario</label>
-        <input id="username" type="text" placeholder="Ej. Viruru" class="w-full bg-[#1C1436] border border-purple-800/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500">
-      </div>
-
-      <div class="mb-6">
-        <label class="block text-sm font-medium mb-2">Contraseña</label>
-        <input id="password" type="password" placeholder="••••••••" class="w-full bg-[#1C1436] border border-purple-800/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500">
-      </div>
-
-      <button onclick="entrar()" class="w-full bg-gradient-to-r from-purple-600 to-fuchsia-500 hover:opacity-90 font-bold py-3.5 rounded-xl shadow-lg shadow-purple-600/30 transition">
-        ENTRAR EN VEX
-      </button>
-
-      <div class="text-center mt-5 space-y-3">
-        <button onclick="generarIdentidad()" class="text-purple-400 text-sm font-medium block w-full">✦ Generar una identidad VEX</button>
-        <p class="text-xs text-gray-500">Usa un nombre de usuario y contraseña. VEX no solicita tu correo.</p>
+  <!-- Inicio de Sesión -->
+  <div id="login-screen" class="center-screen">
+    <div class="container">
+      <h1>TU UNIVERSO. TU EXPERIENCIA.</h1>
+      <p class="subtitle">Entra en una nueva experiencia cinematográfica.</p>
+      <div class="card">
+        <h2 style="margin-bottom: 4px;">Bienvenido a VEX</h2>
+        <p style="color: #9ca3af; font-size: 13px; margin-bottom: 20px;">Ingresa con tu identidad VEX.</p>
+        <div class="form-group">
+          <label>Nombre de usuario</label>
+          <input id="username" type="text" placeholder="Ej. Viruru">
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input id="password" type="password" placeholder="••••••••">
+        </div>
+        <button onclick="entrar()" class="btn-primary">ENTRAR EN VEX</button>
+        <button onclick="generarIdentidad()" class="btn-secondary">✦ Generar una identidad VEX</button>
       </div>
     </div>
   </div>
 
-  <!-- Catálogo de Películas (Se muestra al entrar) -->
-  <div id="catalog-screen" class="hidden w-full max-w-4xl">
-    <div class="flex justify-between items-center mb-6">
-      <h1 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-500">VEX CINE</h1>
-      <span id="user-badge" class="text-sm bg-[#1C1436] px-3 py-1 rounded-full border border-purple-700"></span>
+  <!-- Catálogo -->
+  <div id="catalog-screen" class="catalog hidden">
+    <div class="header">
+      <div class="logo">VEX CINE</div>
+      <div id="user-badge" class="badge"></div>
     </div>
 
-    <h2 class="text-lg font-semibold mb-4">Estrenos y Tendencias</h2>
-    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4" id="movies-grid"></div>
+    <div class="search-bar">
+      <input id="search-input" type="text" placeholder="Buscar película o serie..." onkeyup="if(event.key==='Enter') buscar()">
+      <button onclick="buscar()" class="btn-primary" style="width: auto; margin-top: 0; padding: 0 18px;">🔍</button>
+    </div>
+
+    <div class="tabs">
+      <button id="tab-movie" class="tab active" onclick="cambiarCategoria('movie')">Películas</button>
+      <button id="tab-tv" class="tab" onclick="cambiarCategoria('tv')">Series</button>
+    </div>
+
+    <div class="grid" id="movies-grid"></div>
+  </div>
+
+  <!-- Ventana de Sinopsis -->
+  <div id="detail-modal" class="modal hidden" onclick="if(event.target===this) cerrarModal()">
+    <div class="modal-content">
+      <button class="close-btn" onclick="cerrarModal()">✕</button>
+      <h2 id="modal-title" style="margin-bottom: 8px; padding-right: 30px;"></h2>
+      <p id="modal-meta" style="color: #c084fc; font-size: 13px; margin-bottom: 14px;"></p>
+      <p id="modal-overview" style="color: #d1d5db; font-size: 14px; line-height: 1.5;"></p>
+    </div>
   </div>
 
   <script>
-    const peliculas = [
-      { titulo: "Dune: Parte Dos", año: "2024", img: "https://unsplash.com" },
-      { titulo: "Interestelar", año: "2014", img: "https://unsplash.com" },
-      { titulo: "Cyberpunk: Edgerunners", año: "2022", img: "https://unsplash.com" },
-      { titulo: "Blade Runner 2049", año: "2017", img: "https://unsplash.com" }
-    ];
+    const API_KEY = 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxOTdhZDJiNmNkNjMzNWZkN2E3NWNmNzIzYzYyYWNlYyIsIm5iZiI6MTc5NjQ3NTEzMS4yNTIsInN1YiI6IjZiMTQwOGZiZWU5NzAzMmUzZjA4Mzc5ZiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.6Lolz0vuBmYoWfDfwfO-A-Pzekd0I86nfGvOCvWZppY'; // <--- PEGA TU CLAVE DE TMDB AQUÍ
+    const BASE_URL = 'https://themoviedb.org';
+    const IMG_URL = 'https://tmdb.org';
+    let categoriaActual = 'movie';
 
     function generarIdentidad() {
       const randomNum = Math.floor(100 + Math.random() * 900);
@@ -68,18 +116,66 @@
       document.getElementById('user-badge').innerText = '👤 ' + user;
       document.getElementById('login-screen').classList.add('hidden');
       document.getElementById('catalog-screen').classList.remove('hidden');
-
-      const grid = document.getElementById('movies-grid');
-      grid.innerHTML = peliculas.map(p => `
-        <div class="bg-[#130D26] rounded-xl overflow-hidden border border-purple-900/40">
-          <img src="${p.img}" class="w-full h-48 object-cover">
-          <div class="p-3">
-            <h3 class="font-bold text-sm">${p.titulo}</h3>
-            <p class="text-xs text-gray-400">${p.año}</p>
-          </div>
-        </div>
-      `).join('');
+      cargarPopulares('movie');
     }
-  </script>
-</body>
-</html>
+
+    function cambiarCategoria(tipo) {
+      categoriaActual = tipo;
+      document.getElementById('tab-movie').classList.toggle('active', tipo === 'movie');
+      document.getElementById('tab-tv').classList.toggle('active', tipo === 'tv');
+      document.getElementById('search-input').value = '';
+      cargarPopulares(tipo);
+    }
+
+    async function cargarPopulares(tipo) {
+      const grid = document.getElementById('movies-grid');
+      grid.innerHTML = '<p style="color:#9ca3af;">Cargando catálogo...</p>';
+      try {
+        const res = await fetch(`${BASE_URL}/${tipo}/popular?api_key=${API_KEY}&language=es-MX`);
+        const data = await res.json();
+        mostrarResultados(data.results || []);
+      } catch (e) {
+        grid.innerHTML = '<p style="color:#f87171;">Error al cargar. Verifica tu API Key de TMDB.</p>';
+      }
+    }
+
+    async function buscar() {
+      const query = document.getElementById('search-input').value.trim();
+      if (!query) return cargarPopulares(categoriaActual);
+      const grid = document.getElementById('movies-grid');
+      grid.innerHTML = '<p style="color:#9ca3af;">Buscando...</p>';
+      const res = await fetch(`${BASE_URL}/search/multi?api_key=${API_KEY}&language=es-MX&query=${encodeURIComponent(query)}`);
+      const data = await res.json();
+      mostrarResultados((data.results || []).filter(item => item.media_type === 'movie' || item.media_type === 'tv'));
+    }
+
+    function mostrarResultados(lista) {
+      const grid = document.getElementById('movies-grid');
+      if (!lista.length) {
+        grid.innerHTML = '<p style="color:#9ca3af;">No se encontraron resultados.</p>';
+        return;
+      }
+      grid.innerHTML = lista.map(item => {
+        const titulo = item.title || item.name;
+        const fecha = (item.release_date || item.first_air_date || '').split('-')[0] || 'N/A';
+        const poster = item.poster_path ? IMG_URL + item.poster_path : 'https://placeholder.com';
+        const nota = item.vote_average ? item.vote_average.toFixed(1) : '0.0';
+        const sinopsis = (item.overview || 'Sin descripción disponible en español.').replace(/"/g, '&quot;');
+        return `
+          <div class="movie-card" onclick="verDetalle('${titulo.replace(/'/g, "\\'")}', '${fecha}', '${nota}', '${sinopsis.replace(/'/g, "\\'")}')">
+            <img src="${poster}" loading="lazy">
+            <div class="movie-info">
+              <h3>${titulo}</h3>
+              <div class="movie-meta">
+                <span>${fecha}</span>
+                <span class="rating">★ ${nota}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function verDetalle(titulo, fecha, nota, sinopsis) {
+      document.getElementById('modal-title').innerText = titulo;
+      document.getElementById('modal-meta').innerText = `Año: ${fecha}  •  Calificación: ★ ${nota}/10`;
