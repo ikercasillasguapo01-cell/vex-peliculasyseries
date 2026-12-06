@@ -176,6 +176,16 @@
       }).join('');
     }
 
-    function verDetalle(titulo, fecha, nota, sinopsis) {
+        function verDetalle(titulo, fecha, nota, sinopsis) {
       document.getElementById('modal-title').innerText = titulo;
       document.getElementById('modal-meta').innerText = `Año: ${fecha}  •  Calificación: ★ ${nota}/10`;
+      document.getElementById('modal-overview').innerText = sinopsis;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function cerrarModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
